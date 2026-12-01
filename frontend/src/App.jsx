@@ -24,6 +24,7 @@ import {
   getAllStudents,
   updateStudent,
 } from './services/studentApi';
+import { setUnauthorizedHandler } from './services/apiClient';
 
 function getErrorMessage(error, fallback) {
   return error.response && error.response.data && error.response.data.message
@@ -45,14 +46,35 @@ function App() {
     try {
       const data = await getAllStudents();
       setStudents(data);
+      return true;
     } catch (error) {
-      toast.error(
-        getErrorMessage(error, 'Could not load student records.'),
-        { toastId: 'students-load-error' }
-      );
+      if (!error.response || error.response.status !== 401) {
+        toast.error(
+          getErrorMessage(error, 'Could not load student records.'),
+          { toastId: 'students-load-error' }
+        );
+      }
+      return false;
     } finally {
       setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    setUnauthorizedHandler((error) => {
+      setUser(null);
+      setStudents([]);
+      setSelectedStudentId(null);
+      setEditingStudent(null);
+      toast.error(
+        getErrorMessage(error, 'Your session has expired. Please log in again.'),
+        { toastId: 'session-expired' }
+      );
+    });
+
+    return () => {
+      setUnauthorizedHandler(null);
+    };
   }, []);
 
   useEffect(() => {
@@ -91,7 +113,10 @@ function App() {
     setUser(signedInUser);
     setActivePage('dashboard');
     if (signedInUser.role === 'admin') {
-      await loadStudents();
+      const loaded = await loadStudents();
+      if (!loaded) {
+        return;
+      }
     }
     toast.success(`Welcome, ${signedInUser.role === 'admin' ? 'Admin' : 'Student'}.`);
   }

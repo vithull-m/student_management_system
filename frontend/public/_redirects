@@ -1,0 +1,2 @@
+/api/*  https://student-management-system-backend-rasq.onrender.com/api/:splat  200!
+/*      /index.html                                                              200

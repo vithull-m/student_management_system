@@ -1,4 +1,4 @@
-import StatCard from '../dashboard/statCard';
+import StatCard from '../dashboard/statcard';
 import './dashboard.css';
 
 function Dashboard({ students, loading, onNavigate, onViewStudent, onRefresh }) {
