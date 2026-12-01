@@ -12,10 +12,14 @@ function getAuthCookieOptions() {
   };
 }
 
-function setAuthCookie(res, userId) {
-  const token = jwt.sign({ sub: String(userId) }, process.env.JWT_SECRET, {
-    expiresIn: '8h',
-  });
+function setAuthCookie(res, user) {
+  const token = jwt.sign(
+    { sub: String(user._id), version: user.authVersion || 0 },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: '8h',
+    }
+  );
 
   res.cookie(AUTH_COOKIE_NAME, token, {
     ...getAuthCookieOptions(),
@@ -36,7 +40,7 @@ async function requireAuth(req, res, next) {
     }
 
     const user = await User.findById(payload.sub);
-    if (!user) {
+    if (!user || payload.version !== (user.authVersion || 0)) {
       return res.status(401).json({ message: 'Your session is no longer valid. Please log in again.' });
     }
 

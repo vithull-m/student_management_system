@@ -4,7 +4,7 @@
 
 - The bootstrap administrator can view, add, update, and delete all student records.
 - Student users can view only their linked student record and change their password.
-- An administrator creates student login accounts from a student's details page. The account uses the student's email address and an initial password.
+- An administrator creates or resets student login passwords from a student's details page. The account uses the student's email address and the password provided by the administrator.
 - Student CRUD and account provisioning endpoints require an authenticated administrator session.
 
 ## Configuration

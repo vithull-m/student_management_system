@@ -5,6 +5,7 @@ const {
   login,
   logout,
   provisionStudentAccount,
+  resetStudentPassword,
 } = require('../controllers/authController');
 const { requireAuth, requireRole } = require('../middleware/auth');
 
@@ -20,6 +21,11 @@ router.post(
   '/student-accounts/:studentId',
   requireRole('admin'),
   provisionStudentAccount
+);
+router.post(
+  '/student-accounts/:studentId/reset-password',
+  requireRole('admin'),
+  resetStudentPassword
 );
 
 module.exports = router;

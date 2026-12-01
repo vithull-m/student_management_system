@@ -47,7 +47,7 @@ async function login(req, res, next) {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
-    setAuthCookie(res, user._id);
+    setAuthCookie(res, user);
     return res.status(200).json({ user: await getUserResponse(user._id) });
   } catch (error) {
     return next(error);
@@ -111,6 +111,36 @@ async function provisionStudentAccount(req, res, next) {
   }
 }
 
+async function resetStudentPassword(req, res, next) {
+  try {
+    const { studentId } = req.params;
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const { password } = body;
+
+    if (!mongoose.Types.ObjectId.isValid(studentId)) {
+      return res.status(400).json({ message: 'Invalid student ID format.' });
+    }
+    if (!isValidPassword(password)) {
+      return res.status(400).json({
+        message: `Password must be between ${MIN_PASSWORD_LENGTH} and ${MAX_PASSWORD_LENGTH} characters.`,
+      });
+    }
+
+    const user = await User.findOne({ student: studentId, role: 'student' });
+    if (!user) {
+      return res.status(404).json({ message: 'No student login account exists for this record.' });
+    }
+
+    user.passwordHash = await bcrypt.hash(password, 12);
+    user.authVersion = (user.authVersion || 0) + 1;
+    await user.save();
+
+    return res.status(200).json({ message: 'Student password reset successfully.' });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 async function changePassword(req, res, next) {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -131,8 +161,9 @@ async function changePassword(req, res, next) {
     }
 
     user.passwordHash = await bcrypt.hash(newPassword, 12);
+    user.authVersion = (user.authVersion || 0) + 1;
     await user.save();
-    setAuthCookie(res, user._id);
+    setAuthCookie(res, user);
 
     return res.status(200).json({ message: 'Password changed successfully.' });
   } catch (error) {
@@ -180,4 +211,5 @@ module.exports = {
   login,
   logout,
   provisionStudentAccount,
+  resetStudentPassword,
 };

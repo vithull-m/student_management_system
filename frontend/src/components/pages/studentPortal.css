@@ -1,0 +1,129 @@
+.student-content {
+  min-height: calc(100vh - 70px);
+  padding: 32px;
+  background-color: #f4f6f9;
+}
+
+.student-portal {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.student-portal-header {
+  margin-bottom: 20px;
+}
+
+.student-portal-header h1 {
+  margin: 4px 0 8px;
+  color: #1e293b;
+  font-size: 28px;
+}
+
+.student-portal-header p {
+  color: #64748b;
+}
+
+.student-portal-header .portal-eyebrow {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.student-portal-card,
+.password-card,
+.student-portal-empty {
+  margin-bottom: 20px;
+  padding: 24px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.student-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.portal-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f8fafc;
+  overflow-wrap: anywhere;
+}
+
+.portal-detail span {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.portal-detail strong {
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.password-card {
+  max-width: 520px;
+}
+
+.password-card h2 {
+  margin-bottom: 16px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.password-card form {
+  display: grid;
+  gap: 10px;
+}
+
+.password-card label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.password-card input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.password-card button {
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.password-card button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.password-message {
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .student-content {
+    padding: 20px 16px;
+  }
+
+  .student-portal-grid {
+    grid-template-columns: 1fr;
+  }
+}

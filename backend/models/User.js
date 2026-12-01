@@ -19,6 +19,10 @@ const userSchema = new mongoose.Schema(
       enum: ['admin', 'student'],
       required: true,
     },
+    authVersion: {
+      type: Number,
+      default: 0,
+    },
     student: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Student',

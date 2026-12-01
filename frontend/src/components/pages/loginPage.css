@@ -1,0 +1,79 @@
+.loginPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+}
+
+.loginPageContainer {
+  width: min(400px, calc(100% - 32px));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.loginPageContainer h1 {
+  margin: 0;
+  font-size: 32px;
+  text-align: center;
+  color: #111827;
+}
+
+.login-subtitle {
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.login-message {
+  color: #b91c1c;
+  font-size: 14px;
+  text-align: center;
+}
+
+.loginPageContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.loginPageContainer label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.loginPageContainer input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.loginPageContainer button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.loginPageContainer button:hover {
+  background: #1d4ed8;
+}
+
+.loginPageContainer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
